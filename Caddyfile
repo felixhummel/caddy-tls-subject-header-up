@@ -4,8 +4,14 @@
 }
 
 https://example.localhost:44443 {
-	tls example.localhost.crt example.localhost.key
+	tls example.localhost.crt example.localhost.key {
+		client_auth {
+			mode verify_if_given
+			trust_pool file 0-tmp-ca.crt
+		}
+	}
 	reverse_proxy localhost:44001 {
 		header_up x-subject {tls_client_subject}
+		header_up x-subject-long-placeholder {http.request.tls.client.subject}
 	}
 }
