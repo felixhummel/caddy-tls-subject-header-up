@@ -1,0 +1,4 @@
+[tools]
+caddy = "latest"
+"github:smallstep/cli" = { version = "latest", exe = "step" }
+go = "latest"
